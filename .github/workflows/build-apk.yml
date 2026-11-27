@@ -3,6 +3,7 @@ name: Build Telegram APK
 on:
   workflow_dispatch:
   push:
+  push:
 
 jobs:
   build:
