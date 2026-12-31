@@ -98,6 +98,7 @@ import androidx.viewpager.widget.ViewPager;
 
 import org.telegram.messenger.AccountInstance;
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.AeroGramConfig;
 import org.telegram.messenger.AnimationNotificationsLocker;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.BirthdayController;
@@ -3005,6 +3006,31 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
 
     private Drawable premiumStar;
 
+    private void updateAeroGramDialogsTitle() {
+        if (actionBar == null || getContext() == null || onlySelect || folderId != 0 || communityId != 0 || initialDialogsType != DIALOGS_TYPE_DEFAULT) {
+            return;
+        }
+        if (AeroGramConfig.isIOSHeaderEnabled()) {
+            actionBar.setCenterTitle(true);
+            actionBar.setTitle(getString(R.string.FilterAllChats));
+            return;
+        }
+        actionBar.setCenterTitle(false);
+        if (statusDrawable == null) {
+            statusDrawable = new AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable(null, dp(26));
+            statusDrawable.center = true;
+        }
+        if (logoDrawable == null) {
+            logoDrawable = getContext().getResources().getDrawable(R.drawable.telegram_logo_2).mutate();
+            logoDrawable.setBounds(0, dp(2), logoDrawable.getIntrinsicWidth(), dp(2) + logoDrawable.getIntrinsicHeight());
+        }
+        logoDrawable.setColorFilter(getThemedColor(Theme.key_telegram_color_dialogsLogo), PorterDuff.Mode.MULTIPLY);
+        SpannableStringBuilder title = new SpannableStringBuilder(getString(R.string.AppName));
+        title.setSpan(new ImageSpan(logoDrawable), 0, title.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        actionBar.setTitle(title, statusDrawable);
+        updateStatus(UserConfig.getInstance(currentAccount).getCurrentUser(), false);
+    }
+
     public void updateStatus(TLRPC.User user, boolean animated) {
         if (dialogStoriesCell != null) {
             dialogStoriesCell.updateStatus(user, animated);
@@ -3515,15 +3541,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 communityAvatarImage.setForUserOrChat(community, communityAvatarDrawable);
                 actionBar.addView(communityAvatarImage, LayoutHelper.createFrame(32, 32, Gravity.BOTTOM | Gravity.LEFT, 58, 0, 0, 12f));
             } else {
-                statusDrawable = new AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable(null, dp(26));
-                statusDrawable.center = true;
-                logoDrawable = context.getResources().getDrawable(R.drawable.telegram_logo_2).mutate();
-                logoDrawable.setBounds(0, dp(2), logoDrawable.getIntrinsicWidth(), dp(2) + logoDrawable.getIntrinsicHeight());
-                logoDrawable.setColorFilter(getThemedColor(Theme.key_telegram_color_dialogsLogo), PorterDuff.Mode.MULTIPLY);
-                SpannableStringBuilder ssb = new SpannableStringBuilder(getString(R.string.AppName));
-                ssb.setSpan(new ImageSpan(logoDrawable), 0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                actionBar.setTitle(ssb, statusDrawable);
-                updateStatus(UserConfig.getInstance(currentAccount).getCurrentUser(), false);
+                updateAeroGramDialogsTitle();
             }
             if (folderId == 0) {
                 actionBar.setSupportsHolidayImage(true);
@@ -7023,8 +7041,10 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     @Override
     public void onResume() {
         super.onResume();
+        updateAeroGramDialogsTitle();
         if (dialogStoriesCell != null) {
             dialogStoriesCell.onResume();
+            updateStoriesVisibility(false);
         }
         if (rightSlidingDialogContainer != null) {
             rightSlidingDialogContainer.onResume();
@@ -12749,6 +12769,27 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
 
     public void updateStoriesVisibility(boolean animated) {
         if (dialogStoriesCell == null || storiesVisibilityAnimator != null || rightSlidingDialogContainer != null && rightSlidingDialogContainer.hasFragment() || searchIsShowed || actionBar == null || actionBar.isActionModeShowed() || onlySelect) {
+            return;
+        }
+        if (AeroGramConfig.areStoriesHidden()) {
+            hasStories = false;
+            animateToHasStories = false;
+            hasOnlySlefStories = false;
+            dialogStoriesCellVisible = false;
+            progressToDialogStoriesCell = 0;
+            progressToShowStories = 0;
+            scrollAdditionalOffset = 0;
+            dialogStoriesCell.setVisibility(View.GONE);
+            setScrollY(0);
+            for (int i = 0; i < viewPages.length; i++) {
+                if (viewPages[i] != null) {
+                    viewPages[i].listView.requestLayout();
+                }
+            }
+            if (fragmentView != null) {
+                fragmentView.requestLayout();
+                fragmentView.invalidate();
+            }
             return;
         }
         if (StoryRecorder.isVisible() || (getLastStoryViewer() != null && getLastStoryViewer().isFullyVisible())) {

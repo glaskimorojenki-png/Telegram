@@ -1,6 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="AppName">Telegram</string>
+    <string name="AppName">AeroGram</string>
+    <string name="AeroGramSettings">AeroGram Settings</string>
+    <string name="AeroGramSettingsInfo">Customize the AeroGram interface and features</string>
+    <string name="AeroGramInterfaceSection">Interface and iOS</string>
+    <string name="AeroGramIOSHeader">iOS-style header title</string>
+    <string name="AeroGramLiquidGlass">Liquid Glass effect</string>
+    <string name="AeroGramHidePhone">Hide phone number in Settings</string>
+    <string name="AeroGramSquareAvatars">Square avatars</string>
+    <string name="AeroGramHideStories">Hide Stories bar</string>
+    <string name="AeroGramShowSeconds">Show seconds in chats</string>
+    <string name="AeroGramChatsSection">Chats and media</string>
+    <string name="AeroGramVideoShape">Video message shape</string>
+    <string name="AeroGramVideoCircle">Circle</string>
+    <string name="AeroGramVideoSquircle">Rounded square</string>
+    <string name="AeroGramVideoHexagon">Hexagon</string>
+    <string name="AeroGramSimpleVideoAnimation">Simplified video message animation</string>
+    <string name="AeroGramDisableAutoPlay">Disable automatic playback of the next voice message or video</string>
+    <string name="AeroGramRearCamera">Use the rear camera by default for video messages</string>
+    <string name="AeroGramHDPhoto">Send photos in HD by default</string>
+    <string name="AeroGramJumpToFirst">Jump to the first message in a chat</string>
+    <string name="AeroGramPrivacySection">Privacy and convenience</string>
+    <string name="AeroGramProfileIds">Show user/chat ID and datacenter in profiles</string>
+    <string name="AeroGramConfirmCalls">Confirm calls</string>
+    <string name="AeroGramConfirmMedia">Confirm sending stickers and GIFs</string>
     <string name="AppNameBeta">Telegram Beta</string>
     <string name="LanguageName">English</string>
     <string name="English">English</string>

@@ -516,7 +516,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         public Boolean highQuality;
         public boolean isHighQuality() {
             if (highQuality == null)
-                return SharedConfig.photoHighQualityDefault;
+                return SharedConfig.photoHighQualityDefault || AeroGramConfig.isHDPhotoDefault();
             return highQuality;
         }
 
@@ -3877,7 +3877,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                             NotificationCenter.getInstance(messageObject.currentAccount).postNotificationName(NotificationCenter.messagePlayingProgressDidChanged, messageObject.getId(), 0);
                             final boolean restored = restoreMusicPlaylistState();
                             if (!restored) {
-                                if (!playlist.isEmpty() && (playlist.size() > 1 || !messageObject.isVoice())) {
+                                if ((!AeroGramConfig.isAutoPlayDisabled() || !messageObject.isVoice() && !messageObject.isRoundVideo()) && !playlist.isEmpty() && (playlist.size() > 1 || !messageObject.isVoice())) {
                                     playNextMessageWithoutOrder(true);
                                 } else {
                                     cleanupPlayer(true, hasNoNextVoiceOrRoundVideoMessage(), messageObject.isVoice(), false);
