@@ -1,6 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="AppName">Telegram</string>
+    <string name="AppName">AeroGram</string>
+    <string name="FilterAllChats">Чаты</string>
+    <string name="AeroGramSettings">Настройки AeroGram</string>
+    <string name="AeroGramSettingsInfo">Настройте интерфейс и функции AeroGram</string>
+    <string name="AeroGramInterfaceSection">Интерфейс и iOS</string>
+    <string name="AeroGramIOSHeader">Заголовок шапки в стиле iOS</string>
+    <string name="AeroGramLiquidGlass">Эффект жидкого стекла (Liquid Glass)</string>
+    <string name="AeroGramHidePhone">Скрывать номер телефона в настройках</string>
+    <string name="AeroGramSquareAvatars">Квадратные аватарки</string>
+    <string name="AeroGramHideStories">Отключить полоску историй (Stories) вверху</string>
+    <string name="AeroGramShowSeconds">Показывать секунды в чатах</string>
+    <string name="AeroGramChatsSection">Чаты и медиа</string>
+    <string name="AeroGramVideoShape">Форма видеосообщений (кружков)</string>
+    <string name="AeroGramVideoCircle">Стандартный круг</string>
+    <string name="AeroGramVideoSquircle">Скруглённый квадрат</string>
+    <string name="AeroGramVideoHexagon">Шестиугольник</string>
+    <string name="AeroGramSimpleVideoAnimation">Упрощённая анимация кружков</string>
+    <string name="AeroGramDisableAutoPlay">Отключить автопереход к следующему голосовому или видеосообщению</string>
+    <string name="AeroGramRearCamera">Задняя камера по умолчанию для кружков</string>
+    <string name="AeroGramHDPhoto">Увеличенное качество фото (HD по умолчанию)</string>
+    <string name="AeroGramJumpToFirst">Прыжок в начало чата</string>
+    <string name="AeroGramPrivacySection">Конфиденциальность и удобство</string>
+    <string name="AeroGramProfileIds">Показывать ID и датацентр (DC) в профиле</string>
+    <string name="AeroGramConfirmCalls">Подтверждение звонка</string>
+    <string name="AeroGramConfirmMedia">Подтверждение отправки стикеров и GIF</string>
     <string name="AppNameBeta">Telegram Beta</string>
     <string name="LanguageName">Русский</string>
     <string name="English">Английский</string>
